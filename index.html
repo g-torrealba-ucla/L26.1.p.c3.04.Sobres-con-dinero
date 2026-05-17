@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Sobres con Dinero</h2>
+    <button id="body_btNuevoSobre">Nuevo Sobre</button>
+    <hr>
+    <table>
+      <thead> 
+        <tr>
+          <th>Código</th>
+          <th>Valor</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="body_Sobres"></tbody>
+    </table>
+    <hr>
+    <div>
+      Cantidad de sobres procesados: <span id="body_lblCantidadSobres">0</span>
+    </div>
+    <div>
+      Cantidad de billetes en el último sobre: <span id="body_lblCntBilletesUltimoSobre">0</span>
+    </div>
+    <div>
+      Códigos de sobres con más billetes que el último: <span id="body_lblCodigosSobresMasBilletesUltimo">0</span>
+    </div>
+    <div>
+      Procesos usados: length, forEach, push
+    </div>
+  </section>
+
+  <section id="Sobre" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="Sobre_lblSobre">Procesar Sobre</h5>
+    <div>
+      <label>Código:
+        <input type="text" id="Sobre_inCodigo" placeholder="Código del Sobre">
+      </label>
+    </div>
+    <div>
+      <label>Valor del billete:
+        <input type="number" id="Sobre_inValor" placeholder="Ej: 50">
+      </label>
+    </div>
+    <div>
+      <label>Cantidad de billetes:
+        <input type="number" id="Sobre_inCantidad" placeholder="Ej: 3">
+      </label>
+    </div>
+    <br>
+    <button id="Sobre_btCancelar">Cancelar</button>
+    <button id="Sobre_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cCajaChica from "./dist/controllers/Cl_cCajaChica.js";
+    import Cl_cSobre from "./dist/controllers/Cl_cSobre.js";
+
+    // Importamos SOLO las vistas planas
+    import Cl_vCajaChica from "./dist/views/Cl_vCajaChica.js";
+    import Cl_vSobre from "./dist/views/Cl_vSobre.js";
+
+    // 1. Instanciamos las vistas
+    const vistaCajaChica = new Cl_vCajaChica();
+    const vistaSobre = new Cl_vSobre();
+
+    // 2. Inyectamos las vistas en los controladores (¡La magia ocurre aquí!)
+    const controladorSobre = new Cl_cSobre(vistaSobre);
+    new Cl_cCajaChica(vistaCajaChica, controladorSobre);
+  </script>
+</body>
+
+</html>
